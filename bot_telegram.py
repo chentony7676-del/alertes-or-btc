@@ -489,7 +489,7 @@ def run_check():
     if c1 or c2:
         save_state(state)
 
-
+send_telegram("Test bot OK")
 if __name__ == "__main__":
     if "--once" in sys.argv:
         run_check()
