@@ -140,7 +140,6 @@ def get_eurusd() -> float:
 def get_gold_data():
     df15 = yf.Ticker("GC=F").history(period="1mo", interval="15m")
     df1h = yf.Ticker("GC=F").history(period="60d", interval="1h")
-    # Calibrage éventuel entre contrat Future GC=F et Spot XAUUSD
     spot_offset = 0.0
     try:
         spot = yf.Ticker("XAUUSD=X").fast_info.get("lastPrice")
@@ -247,7 +246,7 @@ def process_gold(state: dict, fx_rate: float) -> bool:
                 g["sl"] = new_sl
                 send_telegram(
                     f"🛡 <b>XAUUSD | BREAK-EVEN</b>\n"
-                    f"Action MT5 : Déplace ton SL à <b>{new_sl:.2f}</b> (risque 0 {cur})"
+                    f"Nouveau SL : <code>{new_sl:.2f}</code> (risque 0 {cur})"
                 )
                 return True
 
@@ -308,10 +307,10 @@ def process_gold(state: dict, fx_rate: float) -> bool:
             send_telegram(
                 f"🚨 <b>SIGNAL OR (XAUUSD M15)</b>\n"
                 f"Sens : <b>{side}</b>\n"
-                f"Lot MT5 : <b>{lots:.2f}</b>\n"
-                f"Entrée : ~{entry:.2f}\n"
-                f"Stop-Loss : <b>{sl:.2f}</b> (-{risk_m:.0f} {cur})\n"
-                f"Take-Profit : <b>{tp:.2f}</b> (+{gain_m:.0f} {cur})\n"
+                f"Lot MT5 : <code>{lots:.2f}</code>\n"
+                f"Entrée : ~<code>{entry:.2f}</code>\n"
+                f"Stop-Loss : <code>{sl:.2f}</code> (-{risk_m:.0f} {cur})\n"
+                f"Take-Profit : <code>{tp:.2f}</code> (+{gain_m:.0f} {cur})\n"
                 f"Seuil BE : {be_px:.2f} | Clôture max : 18h00"
             )
     return changed
@@ -359,7 +358,6 @@ def process_btc(state: dict, fx_rate: float) -> bool:
     b["last_bar"] = bar_id
     changed = True
 
-    # Comptage des barres consécutives de compression avant la bougie actuelle
     sq_series = df15["sqOn"].iloc[:-1]
     sq_cnt_prev = 0
     for val in reversed(sq_series.tolist()):
@@ -403,13 +401,13 @@ def process_btc(state: dict, fx_rate: float) -> bool:
                 b["sl"] = new_sl
                 send_telegram(
                     f"🛡 <b>BTCUSD | BREAK-EVEN</b>\n"
-                    f"Action MT5 : Déplace ton SL à <b>{new_sl:.1f}</b>"
+                    f"Nouveau SL : <code>{new_sl:.1f}</code>"
                 )
             elif abs(new_sl - sl) >= atr_e * 0.15:
                 b["sl"] = new_sl
                 send_telegram(
                     f"📈 <b>BTCUSD | TRAILING STOP</b>\n"
-                    f"Action MT5 : Remonte ton SL à <b>{new_sl:.1f}</b>"
+                    f"Nouveau SL : <code>{new_sl:.1f}</code>"
                 )
         return True
 
@@ -472,9 +470,9 @@ def process_btc(state: dict, fx_rate: float) -> bool:
             send_telegram(
                 f"⚡ <b>SIGNAL BITCOIN (BTCUSD M15)</b>\n"
                 f"Sens : <b>{side}</b>\n"
-                f"Lot MT5 : <b>{lots:.2f}</b> (levier {BTC_MAX_LEV}x)\n"
-                f"Entrée : ~{entry:.1f}\n"
-                f"Stop-Loss : <b>{sl:.1f}</b> (-{risk_m:.0f} {cur})\n"
+                f"Lot MT5 : <code>{lots:.2f}</code> (levier {BTC_MAX_LEV}x)\n"
+                f"Entrée : ~<code>{entry:.1f}</code>\n"
+                f"Stop-Loss : <code>{sl:.1f}</code> (-{risk_m:.0f} {cur})\n"
                 f"Take-Profit : Libre (Trailing 2.5 ATR)\n"
                 f"Seuil BE : {be_px:.1f}"
             )
@@ -489,7 +487,7 @@ def run_check():
     if c1 or c2:
         save_state(state)
 
-send_telegram("Test bot OK")
+
 if __name__ == "__main__":
     if "--once" in sys.argv:
         run_check()
