@@ -2,29 +2,64 @@ name: Alertes Telegram Or et BTC
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode d'exécution"
+        required: true
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - test
 
 permissions:
   contents: write
 
+concurrency:
+  group: bot-alertes-or-btc
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r requirements.txt
-      - name: Vérifier les signaux
+          cache: "pip"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer le bot
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python bot_telegram.py --once
-      - name: Sauvegarder l'état
+          RUN_MODE: ${{ github.event.inputs.mode || 'normal' }}
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add state.json
-          git diff --staged --quiet || git commit -m "Update state" && git push
+          if [ "$RUN_MODE" = "test" ]; then
+            python bot_telegram.py --test
+          else
+            python bot_telegram.py --once
+          fi
+
+      - name: Sauvegarder state.json
+        run: |
+          rm -f trade_chart.png state.json.tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f state.json ]; then
+            git add state.json
+            if ! git diff --staged --quiet; then
+              git commit -m "Update state [skip ci]"
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+              git push
+            fi
+          fi
