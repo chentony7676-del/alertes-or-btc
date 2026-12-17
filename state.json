@@ -6,8 +6,8 @@
     "week_done": false,
     "week_trades": 0,
     "sig_day": "",
-    "last_bar": "2026-12-17 10:30:00+00:00",
-    "last_price": 3697.0,
+    "last_bar": "2026-12-17 10:45:00+00:00",
+    "last_price": 3696.4,
     "err": 0,
     "err_notified": false
   },
@@ -16,8 +16,8 @@
     "be": false,
     "day_key": "2026-12-17",
     "day_trades": 0,
-    "last_bar": "2026-12-17 10:30:00+00:00",
-    "last_price": 45421.5,
+    "last_bar": "2026-12-17 10:45:00+00:00",
+    "last_price": 45379.6,
     "err": 0,
     "err_notified": false
   },
