@@ -14,10 +14,10 @@
   "btc": {
     "pos": 0,
     "be": false,
-    "day_key": "2026-12-25",
+    "day_key": "2026-12-26",
     "day_trades": 0,
-    "last_bar": "2026-12-25 23:30:00+00:00",
-    "last_price": 49917.6,
+    "last_bar": "2026-12-25 23:45:00+00:00",
+    "last_price": 49864.7,
     "err": 0,
     "err_notified": false,
     "ext": 44186.2,
