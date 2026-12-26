@@ -16,8 +16,8 @@
     "be": false,
     "day_key": "2026-12-26",
     "day_trades": 0,
-    "last_bar": "2026-12-26 20:30:00+00:00",
-    "last_price": 49399.4,
+    "last_bar": "2026-12-26 20:45:00+00:00",
+    "last_price": 49402.8,
     "err": 0,
     "err_notified": false,
     "ext": 44186.2,
@@ -50,7 +50,7 @@
     "day_r": 0.0,
     "day_locked": false,
     "status": "ACTIVE",
-    "last_daily_report": "2026-12-25",
+    "last_daily_report": "2026-12-26",
     "today_trades": [],
     "history": [
       {
