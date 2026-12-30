@@ -1,23 +1,32 @@
 {
   "gold": {
-    "pos": 0,
+    "pos": -1,
     "be": false,
     "week_key": "2026-W53",
     "week_done": false,
     "week_trades": 0,
-    "sig_day": "",
-    "last_bar": "2026-12-30 15:15:00+00:00",
-    "last_price": 3561.8,
+    "sig_day": "2026-12-30",
+    "last_bar": "2026-12-30 15:30:00+00:00",
+    "last_price": 3551.8,
     "err": 0,
-    "err_notified": false
+    "err_notified": false,
+    "entry": 3551.8,
+    "sl": 3564.62,
+    "init_sl": 3564.62,
+    "tp": 3513.33,
+    "atr": 8.549979073660714,
+    "sl_dist": 12.82496861049107,
+    "lots": 0.02,
+    "trade_id": "a57e7a36",
+    "entry_bar": "2026-12-30 15:30:00+00:00"
   },
   "btc": {
     "pos": 0,
     "be": false,
     "day_key": "2026-12-30",
     "day_trades": 0,
-    "last_bar": "2026-12-30 15:15:00+00:00",
-    "last_price": 48852.7,
+    "last_bar": "2026-12-30 15:30:00+00:00",
+    "last_price": 48662.4,
     "err": 0,
     "err_notified": false,
     "ext": 47684.0,
@@ -51,7 +60,25 @@
     "day_locked": false,
     "status": "ACTIVE",
     "last_daily_report": "2026-12-28",
-    "today_trades": [],
+    "today_trades": [
+      {
+        "id": "a57e7a36",
+        "asset": "XAUUSD",
+        "side": "SELL",
+        "lots": 0.02,
+        "entry": 3551.8,
+        "sl": 3564.62,
+        "tp": 3513.33,
+        "risk": 24.15,
+        "status": "OPEN",
+        "open_time": "16:47",
+        "exit": null,
+        "reason": "",
+        "pnl": 0.0,
+        "r": 0.0,
+        "close_time": ""
+      }
+    ],
     "history": [
       {
         "date": "2026-12-18 12:02",
