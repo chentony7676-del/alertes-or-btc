@@ -21,24 +21,24 @@
     "entry_bar": "2026-12-30 15:30:00+00:00"
   },
   "btc": {
-    "pos": 0,
+    "pos": -1,
     "be": false,
     "day_key": "2026-12-30",
-    "day_trades": 0,
-    "last_bar": "2026-12-30 17:30:00+00:00",
-    "last_price": 48519.2,
+    "day_trades": 1,
+    "last_bar": "2026-12-30 17:45:00+00:00",
+    "last_price": 48365.0,
     "err": 0,
     "err_notified": false,
-    "ext": 47684.0,
-    "entry": 47793.5,
-    "sl": 48088.8,
-    "init_sl": 48088.8,
-    "sl_notif": 48088.8,
-    "atr": 196.84410833934282,
-    "sl_dist": 295.26616250901424,
+    "ext": 48365.0,
+    "entry": 48365.0,
+    "sl": 48660.4,
+    "init_sl": 48660.4,
+    "sl_notif": 48660.4,
+    "atr": 196.9381610031828,
+    "sl_dist": 295.4072415047742,
     "lots": 0.06,
-    "trade_id": "9b32fb79",
-    "entry_bar": "2026-12-29 18:30:00+00:00"
+    "trade_id": "49b84a82",
+    "entry_bar": "2026-12-30 17:45:00+00:00"
   },
   "account": {
     "start_capital": 5000.0,
@@ -77,6 +77,23 @@
         "pnl": 39.06,
         "r": 1.61,
         "close_time": "18:18"
+      },
+      {
+        "id": "49b84a82",
+        "asset": "BTCUSD",
+        "side": "SELL",
+        "lots": 0.06,
+        "entry": 48365.0,
+        "sl": 48660.4,
+        "tp": null,
+        "risk": 16.71,
+        "status": "OPEN",
+        "open_time": "19:02",
+        "exit": null,
+        "reason": "",
+        "pnl": 0.0,
+        "r": 0.0,
+        "close_time": ""
       }
     ],
     "history": [
